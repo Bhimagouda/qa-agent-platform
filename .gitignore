@@ -1,0 +1,84 @@
+# ─── Java / Maven ────────────────────────────────────────────────────────────
+target/
+*.class
+*.jar
+*.war
+*.ear
+*.nar
+*.zip
+*.tar.gz
+*.rar
+.mvn/wrapper/maven-wrapper.jar
+!**/src/main/**/target/
+!**/src/test/**/target/
+
+# Maven local repo overrides
+.m2/
+
+# Spring Boot DevTools restart file
+.reloadtrigger
+
+# ─── Node / npm / Vite ───────────────────────────────────────────────────────
+node_modules/
+dist/
+.vite/
+.next/
+.nuxt/
+.output/
+.cache/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
+
+# ─── Logs ────────────────────────────────────────────────────────────────────
+logs/
+*.log
+*.log.*
+log/
+*.out
+
+# ─── Environment / secrets ───────────────────────────────────────────────────
+.env
+.env.*
+!.env.example
+*.env
+secrets/
+credentials/
+*.pem
+*.key
+*.p12
+*.jks
+
+# ─── IDE ─────────────────────────────────────────────────────────────────────
+.idea/
+*.iws
+*.iml
+*.ipr
+.factorypath
+.vscode/
+*.swp
+*.swo
+*~
+.project
+.classpath
+.settings/
+.apt_generated/
+
+# ─── OS ──────────────────────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# ─── Test / coverage reports ─────────────────────────────────────────────────
+surefire-reports/
+failsafe-reports/
+coverage/
+*.exec
+
+# ─── Docker ──────────────────────────────────────────────────────────────────
+docker-compose.override.yml

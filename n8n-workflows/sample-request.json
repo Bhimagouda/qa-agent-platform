@@ -1,0 +1,8 @@
+{
+  "requirement": "Generate API test cases for payment processing",
+  "useRag": true,
+  "generateTestCases": true,
+  "generateAutomationCode": true,
+  "writeToFramework": false,
+  "runTests": false
+}

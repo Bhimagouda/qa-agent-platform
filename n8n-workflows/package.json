@@ -1,0 +1,11 @@
+{
+  "name": "n8n-workflows",
+  "version": "0.1.0",
+  "private": true,
+  "description": "n8n workflow definitions for QA pipeline orchestration",
+  "scripts": {
+    "validate": "node scripts/validate-workflows.js"
+  },
+  "dependencies": {},
+  "devDependencies": {}
+}

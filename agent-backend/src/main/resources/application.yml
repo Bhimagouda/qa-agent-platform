@@ -1,0 +1,56 @@
+server:
+  address: 0.0.0.0
+  port: 8090
+
+spring:
+  application:
+    name: agent-backend
+  servlet:
+    multipart:
+      enabled: true
+      max-file-size: 10MB      # max size per uploaded file
+      max-request-size: 10MB  # max total multipart request size
+
+# Path to the api-automation framework on your machine.
+# The FrameworkService uses this to scan, write tests, and run Maven.
+automation:
+  framework:
+    path: /Users/bhimagoudapatil/Desktop/repos/api-automation
+
+# AI provider configuration.
+# Set ai.mock-mode=true to skip real API calls and return built-in test cases.
+# GEMINI_API_KEY must be set as an environment variable when mock-mode is false.
+ai:
+  mock-mode: false
+  test-case-provider: groq          # groq | gemini  — the other becomes automatic fallback
+  model:
+    gemini: gemini-2.0-flash-lite
+    groq: llama-3.3-70b-versatile
+  temperature: 0.2
+  max-output-tokens: 4096
+  timeout-seconds: 60
+
+# Qdrant vector database connection.
+# Qdrant must be running before starting the backend — see docker-compose.yml at the repo root.
+# Start Qdrant:  docker-compose up -d qdrant
+# Dashboard:     http://localhost:6333/dashboard
+qdrant:
+  host: localhost
+  port: 6334              # gRPC port — used by langchain4j QdrantEmbeddingStore for add/search
+  rest-port: 6333         # REST API port — used for collection management and health checks
+  collection-name: qa_knowledge_base
+
+rag:
+  store-type: qdrant      # qdrant | in-memory  (in-memory is the fallback if this is not set)
+  enabled: true
+  max-results: 5
+  max-chunk-size: 800
+  max-overlap: 100
+  min-score: 0.3          # minimum cosine similarity to include a chunk in AI context (0.0–1.0)
+                          # sentence-transformer scores of 0.3–0.5 are normal for domain content
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health, info
